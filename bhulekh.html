@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Land Records Portal — Uttar Pradesh</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@300;400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-emblem">🏛️</div>
+  <div class="header-titles">
+    <div class="header-title">Land Records Portal — Uttar Pradesh</div>
+    <div class="header-sub">Land Records Portal · Satellite Connected</div>
+  </div>
+  <div class="header-badge">
+    <span class="b1">🛰️ Satellite Mode</span>
+    <span class="b2">Live Map Active</span>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- LEFT PANEL -->
+  <div class="left-panel">
+    <div class="search-section">
+      <div class="search-label">Search Land Records</div>
+
+      <div class="field-group">
+        <div class="field">
+          <label>District</label>
+          <select id="selDistrict">
+            <option value="">All Districts</option>
+            <option value="lucknow">Lucknow</option>
+            <option value="varanasi">Varanasi</option>
+            <option value="agra">Agra</option>
+            <option value="prayagraj">Prayagraj</option>
+            <option value="kanpur">Kanpur</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Tehsil</label>
+          <select id="selTehsil">
+            <option value="">All Tehsil</option>
+            <option value="sadar">Sadar</option>
+            <option value="bakshi-ka-talab">Bakshi Ka Talab</option>
+            <option value="malihabad">Malihabad</option>
+            <option value="mohanlalganj">Mohanlalganj</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Village</label>
+          <select id="selVillage">
+            <option value="">All Villages</option>
+            <option value="sultanpur">Sultanpur</option>
+            <option value="rampur">Rampur</option>
+            <option value="krishnapur">Krishnapur</option>
+            <option value="shivpur">Shivpur</option>
+            <option value="devpur">Devpur</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="search-name-wrap">
+        <input type="text" id="searchInput" placeholder="Owner name…" autocomplete="off">
+        <span class="s-icon">🔍</span>
+      </div>
+      <button class="btn-search" id="btnSearch">
+        <span>🔎</span> Search Land Records
+      </button>
+    </div>
+
+    <div class="results-section" id="resultsSection">
+      <div class="empty-state">
+        <div class="e-icon">🗺️</div>
+        <p>Enter owner name, district or village<br>to search land records.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAP PANEL -->
+  <div class="map-panel">
+    <div id="map"></div>
+
+    <!-- Info card -->
+    <div class="map-info-card" id="mapInfoCard">
+      <div class="mic-badge"><div class="dot"></div><span>Satellite View Active</span></div>
+      <div class="mic-name" id="micName"></div>
+      <div class="mic-loc" id="micLoc">📍 <span id="micLocText"></span></div>
+      <div class="mic-stats">
+        <div class="mic-stat"><div class="mic-stat-lbl">Khasra No.</div><div class="mic-stat-val" id="micKhasra"></div></div>
+        <div class="mic-stat"><div class="mic-stat-lbl">Khata No.</div><div class="mic-stat-val" id="micKhata"></div></div>
+        <div class="mic-stat"><div class="mic-stat-lbl">Land Type</div><div class="mic-stat-val" id="micType"></div></div>
+        <div class="mic-stat"><div class="mic-stat-lbl">Reg. Year</div><div class="mic-stat-val" id="micYear"></div></div>
+      </div>
+      <div class="mic-area-row">
+        <div class="mic-area-lbl">Total Area</div>
+        <div class="mic-area-vals">
+          <div class="mic-av"><div class="v" id="micBigha"></div><div class="u">Bigha</div></div>
+          <div class="mic-av"><div class="v" id="micAcre"></div><div class="u">Acre</div></div>
+          <div class="mic-av"><div class="v" id="micHect"></div><div class="u">Hectare</div></div>
+        </div>
+      </div>
+      <button class="btn-close-mic" id="btnCloseMic">✕ Close</button>
+    </div>
+
+    <!-- Legend -->
+    <div class="map-legend">
+      <div class="ml-title">Land Type</div>
+      <div class="ml-item"><div class="ml-swatch" style="background:rgba(255,107,43,0.7);border:1px solid #FF6B2B;"></div>Agricultural Land</div>
+      <div class="ml-item"><div class="ml-swatch" style="background:rgba(100,180,100,0.7);border:1px solid #64b464;"></div>Residential</div>
+      <div class="ml-item"><div class="ml-swatch" style="background:rgba(90,140,220,0.7);border:1px solid #5a8cdc;"></div>Commercial</div>
+      <div class="ml-item"><div class="ml-swatch" style="background:rgba(200,180,60,0.7);border:1px solid #c8b43c;"></div>Government</div>
+    </div>
+
+    <!-- Layer toggle -->
+    <div class="layer-toggle">
+      <button class="lt-btn active" id="btnSat">🛰️ Satellite</button>
+      <button class="lt-btn" id="btnStreet">🗺️ Street Map</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="/js/script.js"></script>
+</body>
+</html>
